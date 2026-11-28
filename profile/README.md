@@ -7,7 +7,7 @@
 
 # The Lunar Org
 
-Building software we actually use. Practical tools, clean systems, and quiet software.
+Building things we actually use, exploring cool tech, and having fun along the way.
 
 <br/>
 
