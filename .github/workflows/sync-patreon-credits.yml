@@ -1,0 +1,75 @@
+name: Sync Patreon Supporters
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch active Patreon members and update SUPPORTERS.md
+        env:
+          PATREON_TOKEN: ${{ secrets.PATREON_CREATOR_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$PATREON_TOKEN" ]; then
+            echo "PATREON_CREATOR_ACCESS_TOKEN secret not set; skipping sync."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          token = os.environ["PATREON_TOKEN"]
+          req = urllib.request.Request(
+              "https://www.patreon.com/api/oauth2/v2/campaigns?include=creator",
+              headers={"Authorization": f"Bearer {token}", "User-Agent": "The-Lunar-Org-Sync/1.0"}
+          )
+          with urllib.request.urlopen(req, timeout=15) as r:
+              camps = json.loads(r.read().decode()).get("data", [])
+          if not camps:
+              raise SystemExit("No Patreon campaigns found")
+          cid = camps[0]["id"]
+          m_req = urllib.request.Request(
+              f"https://www.patreon.com/api/oauth2/v2/campaigns/{cid}/members?fields%5Bmember%5D=full_name,patron_status,currently_entitled_amount_cents&page%5Bcount%5D=100",
+              headers={"Authorization": f"Bearer {token}", "User-Agent": "The-Lunar-Org-Sync/1.0"}
+          )
+          with urllib.request.urlopen(m_req, timeout=15) as r:
+              members = json.loads(r.read().decode()).get("data", [])
+          active = [
+              m["attributes"] for m in members
+              if m["attributes"].get("patron_status") == "active_patron"
+              and m["attributes"].get("currently_entitled_amount_cents", 0) >= 800
+          ]
+          sponsors = [m["full_name"] for m in active if m.get("currently_entitled_amount_cents", 0) >= 3000 and m.get("full_name")]
+          builders = [m["full_name"] for m in active if m.get("currently_entitled_amount_cents", 0) < 3000 and m.get("full_name")]
+          lines = [
+              "# Supporters & Sponsors",
+              "",
+              "Thank you to everyone backing **The Lunar Org** on [Patreon](https://www.patreon.com/LunarOrg).",
+              "",
+              "## Sponsors ($30/mo)",
+              *( [f"- {n}" for n in sponsors] if sponsors else ["- *Be the first Sponsor on Patreon!*"] ),
+              "",
+              "## Insiders & Builders ($8–$15/mo)",
+              *( [f"- {n}" for n in builders] if builders else ["- *Join as a Builder or Insider on Patreon!*"] ),
+              ""
+          ]
+          with open("SUPPORTERS.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines))
+          PY
+
+      - name: Commit updated SUPPORTERS.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add SUPPORTERS.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync Patreon supporters list"
+            git push
+          fi
