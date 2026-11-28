@@ -24,7 +24,16 @@ jobs:
             exit 0
           fi
           python3 - <<'PY'
-          import json, os, urllib.request
+          import html, json, os, re, urllib.request
+
+          def sanitize_name(name):
+              if not isinstance(name, str):
+                  return ""
+              cleaned = re.sub(r"[\r\n\t]+", " ", name).strip()
+              cleaned = html.escape(cleaned, quote=True)
+              cleaned = re.sub(r"([\\`*_{}\[\]()#+\-!|])", r"\\\1", cleaned)
+              return cleaned[:100]
+
           token = os.environ["PATREON_TOKEN"]
           req = urllib.request.Request(
               "https://www.patreon.com/api/oauth2/v2/campaigns?include=creator",
@@ -46,8 +55,8 @@ jobs:
               if m["attributes"].get("patron_status") == "active_patron"
               and m["attributes"].get("currently_entitled_amount_cents", 0) >= 800
           ]
-          sponsors = [m["full_name"] for m in active if m.get("currently_entitled_amount_cents", 0) >= 3000 and m.get("full_name")]
-          builders = [m["full_name"] for m in active if m.get("currently_entitled_amount_cents", 0) < 3000 and m.get("full_name")]
+          sponsors = [sanitize_name(m.get("full_name")) for m in active if m.get("currently_entitled_amount_cents", 0) >= 3000 and sanitize_name(m.get("full_name"))]
+          builders = [sanitize_name(m.get("full_name")) for m in active if m.get("currently_entitled_amount_cents", 0) < 3000 and sanitize_name(m.get("full_name"))]
           lines = [
               "# Supporters & Sponsors",
               "",
