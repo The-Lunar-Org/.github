@@ -21,15 +21,14 @@ Building things we actually use, exploring cool tech, and having fun along the w
 
 ### ✦ Flagship Project
 
-#### [**LunarQuest**](https://github.com/The-Lunar-Org/lunarquest)
-*Cross-platform game presence bridge &amp; Discord Quest companion.*
+#### [**LunarQuest**](https://github.com/The-Lunar-Org/lunarquest) *(Retired · Open-Source MIT)*
+*Cross-platform game presence bridge &amp; Discord Quest companion — now open-source for community forks.*
 
 Built with **Tauri 2 • Rust • React 19** for **macOS • Windows • Linux**.
 
+- **Retired Upstream:** Official updates from The Lunar Org have ended; fork the repo to add your own updates.
 - **Zero Telemetry:** Privacy-first design with local data control and no third-party trackers.
-- **Deep Compatibility:** Dual-engine process &amp; IPC emulation supporting thousands of detectable games.
-- **Native Performance:** Ultra-lightweight memory footprint powered by Rust.
-- **Downloads:** [lunarquest.pages.dev](https://lunarquest.pages.dev/downloads/)
+- **Open Source (MIT):** Full source, legal docs, and fork CI workflows included.
 
 <br/>
 
@@ -41,7 +40,7 @@ Built with **Tauri 2 • Rust • React 19** for **macOS • Windows • Linux**
 
 | Repository | Description | Stack |
 | :--- | :--- | :--- |
-| **[LunarQuest](https://github.com/The-Lunar-Org/lunarquest)** | Desktop Discord Quest companion &amp; presence bridge | Tauri 2 • Rust • React 19 |
+| **[LunarQuest](https://github.com/The-Lunar-Org/lunarquest)** | Retired Discord Quest companion (Open-Source MIT, forkable) | Tauri 2 • Rust • React 19 |
 | **[lunar-bot](https://github.com/The-Lunar-Org/lunar-bot)** | Operations bot &amp; GitHub webhook telemetry router | Python • Discord.py • Docker |
 | **[.github](https://github.com/The-Lunar-Org/.github)** | Organization standards, security policies &amp; legal suite | Community &amp; Governance |
 
