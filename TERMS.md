@@ -14,7 +14,7 @@ These Terms of Service and End-User License Terms (collectively, the "Terms") co
 
 The Lunar Org is not a registered corporation, partnership, or limited liability company (LLP); all references to "The Lunar Org" denote the unincorporated project collective operating under the GitHub organization handle The-Lunar-Org.
 
-These Terms govern your access to and use of our official websites (including lunarorg.pages.dev and associated subdomains), desktop and web software products (including LunarQuest and LunarOffice), command-line tools, automated integrations, documentation, and related services (collectively, the "Services").
+These Terms govern your access to and use of our official websites (including lunarorg.pages.dev and associated subdomains), desktop and web software products (including LunarQuest), command-line tools, automated integrations, documentation, and related services (collectively, the "Services").
 
 By accessing, browsing, downloading, installing, or using any portion of the Services, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy. If you are entering into these Terms on behalf of a company or organization, you represent that you have legal authority to bind that entity.
 

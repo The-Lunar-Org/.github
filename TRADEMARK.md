@@ -10,7 +10,7 @@
 
 ## 1. Proprietary Marks and Trade Dress
 
-"The Lunar Org", "Lunar", "LunarQuest", "LunarOffice", associated monograms, geometric marks, wordmarks, UI trade dress, and domain/organization identifiers (collectively, the "Marks") are unregistered common-law marks and brand identifiers used in good faith by The Lunar Org, an unincorporated GitHub organization based in India.
+"The Lunar Org", "Lunar", "LunarQuest", associated monograms, geometric marks, wordmarks, UI trade dress, and domain/organization identifiers (collectively, the "Marks") are unregistered common-law marks and brand identifiers used in good faith by The Lunar Org, an unincorporated GitHub organization based in India.
 
 All rights, title, and goodwill arising from any authorized or unauthorized use of the Marks inure exclusively to The Lunar Org and its founder under common-law passing-off principles (including Section 27(2) of India's Trade Marks Act, 1999) and applicable international unfair-competition and copyright laws.
 
@@ -20,14 +20,14 @@ Without prior written consent, third parties may reference our wordmarks strictl
 
 - The reference uses only the wordmark and does not display our stylized logos or trade dress as your own branding.
 - The context makes clear that your project, publication, or service is independent and not endorsed, certified, or sponsored by The Lunar Org.
-- Proper attribution is included where practicable: "The Lunar Org, LunarQuest, LunarOffice, and associated logos are trademarks of The Lunar Org."
+- Proper attribution is included where practicable: "The Lunar Org, LunarQuest, and associated logos are trademarks of The Lunar Org."
 
 ## 3. Strictly Prohibited Uses
 
 Without an express written license executed by The Lunar Org, you may not:
 
 - Use any Mark or confusingly similar variation as part of a company name, product name, domain name, package namespace, social handle, or app store listing.
-- Distribute modified binaries, forks, or derivative works under the names "LunarQuest", "LunarOffice", or "The Lunar Org".
+- Distribute modified binaries, forks, or derivative works under the names "LunarQuest", or "The Lunar Org".
 - Alter, distort, recolor, crop, or combine our logos with third-party marks.
 - Manufacture, sell, or distribute commercial merchandise, digital collectibles, or paid services bearing the Marks.
 
